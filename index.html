@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaikh Farhan — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --paper: #faf8f4;
+    --cream: #f2ede3;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --rust: #8b3a2a;
+    --muted: #6b5f52;
+    --rule: #d6cfc3;
+    --accent-bg: #f5efe4;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #e8e0d0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--paper);
+    box-shadow: 0 8px 60px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: 68mm 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── LEFT SIDEBAR ── */
+  .sidebar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 44px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    position: relative;
+  }
+
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--rust) 50%, var(--gold) 100%);
+  }
+
+  .avatar-ring {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    box-shadow: 0 0 0 4px rgba(184,134,11,0.25);
+  }
+
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--paper);
+    letter-spacing: 2px;
+  }
+
+  .sidebar-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(184,134,11,0.3);
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .contact-list li {
+    font-size: 10.5px;
+    color: rgba(250,248,244,0.82);
+    line-height: 1.4;
+    word-break: break-all;
+  }
+
+  .contact-list li span.label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    margin-bottom: 2px;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    background: rgba(184,134,11,0.15);
+    border: 1px solid rgba(184,134,11,0.3);
+    color: rgba(250,248,244,0.88);
+    font-size: 9.5px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin: 0 4px 6px 0;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .lang-name {
+    font-size: 11px;
+    color: rgba(250,248,244,0.85);
+  }
+
+  .lang-dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(184,134,11,0.3);
+  }
+
+  .dot.filled {
+    background: var(--gold-light);
+  }
+
+  .cert-item {
+    font-size: 10px;
+    color: rgba(250,248,244,0.78);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .cert-item::before {
+    content: '✦';
+    color: var(--gold-light);
+    font-size: 8px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    padding: 44px 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .name-block {
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 16px;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+  }
+
+  .name em {
+    font-style: normal;
+    color: var(--rust);
+  }
+
+  .title-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+    padding-left: 10px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.2px;
+  }
+
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .objective-text {
+    font-size: 10.8px;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* Education */
+  .edu-block {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    align-items: start;
+  }
+
+  .edu-school {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .edu-degree {
+    font-size: 10.8px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .edu-badge {
+    background: var(--accent-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 6px 10px;
+    text-align: center;
+    flex-shrink: 0;
+    align-self: start;
+  }
+
+  .edu-cgpa {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--rust);
+    line-height: 1;
+  }
+
+  .edu-cgpa-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .edu-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* Project */
+  .project-card {
+    background: var(--accent-bg);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--rust);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .project-tech {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    margin: 4px 0 10px;
+  }
+
+  .project-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .project-points li {
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .project-points li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+
+  /* Interests */
+  .interests-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .interest-pill {
+    font-size: 9.5px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    color: var(--rust);
+    border: 1px solid rgba(139,58,42,0.3);
+    border-radius: 20px;
+    padding: 4px 11px;
+    background: rgba(139,58,42,0.05);
+  }
+
+  /* Soft skills */
+  .soft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .soft-item {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 9.8px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .soft-item::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .resume-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .footer-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-link span {
+    color: var(--gold);
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: rgba(107,95,82,0.5);
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    body { padding: 0; background: none; }
+    .page { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div style="text-align:center">
+      <div class="avatar-ring">
+        <span class="avatar-initials">SF</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Contact</div>
+      <ul class="contact-list">
+        <li>
+          <span class="label">Phone</span>
+          +91 8767216917
+        </li>
+        <li>
+          <span class="label">Email</span>
+          shaikhfarhan90888@gmail.com
+        </li>
+        <li>
+          <span class="label">Location</span>
+          Pune, Maharashtra, India
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          farhan-shaikh-56a618324
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          github.com/farhan-mit
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Technical Skills</div>
+      <div>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">OOP</span>
+        <span class="skill-tag">DSA</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Prompt Eng.</span>
+        <span class="skill-tag">AI Tools</span>
+        <span class="skill-tag">MS Office</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Languages</div>
+      <div class="lang-item">
+        <span class="lang-name">English</span>
+        <span class="lang-dots">
+          <span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span>
+        </span>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Hindi</span>
+        <span class="lang-dots">
+          <span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span>
+        </span>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Marathi</span>
+        <span class="lang-dots">
+          <span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span>
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Certifications</div>
+      <div class="cert-item">NASSCOM Certification</div>
+      <div class="cert-item">Anthropic Certification</div>
+      <div class="cert-item">Cisco Certification</div>
+      <div class="cert-item">Be10X Certification</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="name-block">
+      <h1 class="name">Shaikh <em>Farhan</em></h1>
+      <span class="title-tag">B.Tech Computer Engineering · MITAOE, Pune</span>
+    </div>
+
+    <div>
+      <div class="section-head"><h2>Career Objective</h2></div>
+      <p class="objective-text">
+        Motivated and enthusiastic First-Year B.Tech Computer Engineering student at MIT Academy of Engineering (MITAOE), Pune, seeking an internship opportunity to gain practical experience in software development and technology. Skilled in Java, Python, and C programming with a strong interest in Artificial Intelligence, Prompt Engineering, and Data Structures & Algorithms. Eager to apply technical knowledge, learn from industry professionals, and contribute to real-world projects.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-head"><h2>Education</h2></div>
+      <div class="edu-block">
+        <div>
+          <div class="edu-school">MIT Academy of Engineering (MITAOE)</div>
+          <div class="edu-degree">B.Tech in Computer Engineering</div>
+          <div class="edu-meta">Expected Graduation: 2029</div>
+        </div>
+        <div class="edu-badge">
+          <div class="edu-cgpa">7.80</div>
+          <span class="edu-cgpa-label">SEM I CGPA</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head"><h2>Academic Project</h2></div>
+      <div class="project-card">
+        <div class="project-title">Stationery Shop Management System</div>
+        <div class="project-tech">TECHNOLOGY: JAVA</div>
+        <ul class="project-points">
+          <li>Developed a management system for handling stationery inventory and records.</li>
+          <li>Implemented product management and record-tracking features.</li>
+          <li>Applied Object-Oriented Programming concepts to build a structured application.</li>
+          <li>Strengthened problem-solving and software development skills.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head"><h2>Soft Skills</h2></div>
+      <div class="soft-grid">
+        <div class="soft-item">Problem Solving</div>
+        <div class="soft-item">Quick Learning</div>
+        <div class="soft-item">Teamwork</div>
+        <div class="soft-item">Communication</div>
+        <div class="soft-item">Time Management</div>
+        <div class="soft-item">Adaptability</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head"><h2>Areas of Interest</h2></div>
+      <div class="interests-grid">
+        <span class="interest-pill">Software Development</span>
+        <span class="interest-pill">Java Development</span>
+        <span class="interest-pill">Python Programming</span>
+        <span class="interest-pill">Artificial Intelligence</span>
+        <span class="interest-pill">Prompt Engineering</span>
+        <span class="interest-pill">Data Structures & Algorithms</span>
+        <span class="interest-pill">Emerging Technologies</span>
+      </div>
+    </div>
+
+    <div class="resume-footer">
+      <div class="footer-links">
+        <span class="footer-link"><span>LI</span> linkedin.com/in/farhan-shaikh-56a618324</span>
+        <span class="footer-link"><span>GH</span> github.com/farhan-mit</span>
+      </div>
+      <span class="footer-note">RESUME · 2025</span>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
